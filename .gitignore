@@ -1,0 +1,27 @@
+# Build outputs
+build/
+build_make/
+out/
+
+# Compiled binaries and object files
+*.exe
+*.out
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.pdb
+
+# Test temporary files
+test_sim_input_tmp.txt
+
+# Editor / OS clutter
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
