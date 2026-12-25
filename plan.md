@@ -234,7 +234,7 @@ while (i < sim->consumer_count) {
   #include <ncurses.h>  // Linux / WSL / macOS
   #endif
   ```
-- **編譯警告嚴格化（隔離第三方庫）**：僅針對我們自己的 `src/` 與 `tests/` target 啟用 `-std=c11 -Wall -Wextra -Wpedantic -Wshadow -Werror`；`third_party/pdcurses` 靜態庫 target 獨立編譯不套用 `-Werror`，避免第三方遺留警告阻斷建置。
+- **編譯警告嚴格化（隔離第三方庫）**：僅針對我們自己的 `src/` 與 `tests/` target 啟用 `-std=c11 -Wall -Wextra -Wpedantic -Wshadow -Werror`；`third_party/pdcurses` 靜態庫 target 獨立編譯並明確指定 `-std=gnu99`（因本機 GCC 15.2 預設 C23 將 `bool` 視為保留字），不套用 `-Werror` 避免第三方編譯阻斷。
 
 ---
 
